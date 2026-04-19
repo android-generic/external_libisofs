@@ -1,0 +1,24 @@
+cc_library_host_static {
+    name: "libisofs",
+    
+    srcs: [
+        "libisofs/*.c",
+        "libisofs/filters/*.c"
+    ],
+    
+    exclude_srcs: [
+        "libisofs/aaip-os-*.c",
+    ],
+
+    cflags: [
+        "-include android_host_config.h",
+        "-Wno-error",
+    ],
+    
+    local_include_dirs: ["."],
+    export_include_dirs: ["."],
+    
+    shared_libs: [
+        "libz",
+    ],
+}
